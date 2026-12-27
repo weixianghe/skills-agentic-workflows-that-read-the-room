@@ -12,6 +12,7 @@ permissions:
 engine:
   id: copilot
   copilot-sdk: true
+model-routing: false
 tools:
   edit: true
   web-fetch:
