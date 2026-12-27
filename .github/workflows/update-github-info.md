@@ -1,53 +1,41 @@
 ---
 name: update-github-info
-description: Keep the GitHub Info page current with practical updates from the GitHub Blog, GitHub Changelog, and Awesome Copilot workflows.
-intent: Keep Mona's GitHub Info page accurate and useful to developers with concise updates grounded in cited GitHub-related sources.
-strict: true
+description: Draft website updates for Mona's GitHub Info site from official GitHub sources.
 on:
-  schedule: daily
   workflow_dispatch:
-permissions:
-  contents: read
-  pull-requests: read
-engine:
-  id: copilot
-  copilot-sdk: true
-tools:
-  edit: true
-  web-fetch:
-  github:
-    mode: gh-proxy
-    toolsets: [pull_requests]
-network:
-  allowed:
-    - awesome-copilot.github.com
-    - github.blog
-    - github.com
+  schedule: daily
 safe-outputs:
   create-pull-request:
-    max: 1
-    draft: false
-    reviewers: [mona]
-    allowed-files:
-      - site/content/github-info.md
+    title-prefix: "[mona] "
+    draft: true
+    fallback-as-issue: false
+tools:
+  edit:
+  web-fetch:
+network:
+  allowed:
+    - github.com
+    - github.blog
+    - awesome-copilot.github.com
+engine:
+   id: copilot
+   copilot-sdk: true
 ---
 
-# Keep GitHub Info Current
+# Update Mona's GitHub Info website
 
-Read `notes/mona-notes.md` and `site/content/github-info.md`. Use the web-fetch
-tool to fetch the GitHub Blog at https://github.blog/latest/ and the GitHub
-Changelog at https://github.blog/changelog/ and Awesome Copilot workflows at
-https://awesome-copilot.github.com/workflows/ before proposing any update.
+Read `notes/mona-notes.md` before making changes.
 
-Identify recent items that are useful for developers and fit the page's existing
-editorial angle. Verify every detail against its cited source, keep the copy
-short and practical, and link each new claim to its source. Preserve useful
-existing content and make only focused changes to `site/content/github-info.md`.
+Use `web-fetch` to fetch these sources before updating:
+- GitHub Blog: https://github.blog/latest/
+- GitHub Changelog: https://github.blog/changelog/
+- Awesome Copilot workflows: https://awesome-copilot.github.com/workflows/
 
-Before proposing a pull request, check for an open pull request from this
-workflow that already covers the same update. If one exists, or there is no
-accurate, useful change to make, leave the file unchanged and use `noop` with a
-brief reason. Otherwise review the file diff and use the `safe-outputs`
-configuration's `create-pull-request` output to open one reviewable pull
-request for Mona; summarize the update and include links to the sources consulted.
-Do not write directly to GitHub, modify other files, or bypass the safe output.
+Update `site/content/github-info.md` with concise,
+practical updates for readers and include source context when content comes
+from the GitHub Blog or GitHub Changelog.
+
+Open a pull request for Mona to review. 
+Use a pull request title that mentions Mona or GitHub Info. 
+Do not write directly to `main`;
+rely on `safe-outputs` with `create-pull-request`.
