@@ -33,9 +33,9 @@ safe-outputs:
 
 # Keep GitHub Info Current
 
-Read `notes/mona-notes.md` and `site/content/github-info.md`. Fetch both
-https://github.blog/latest/ and https://github.blog/changelog/ with the web-fetch
-tool before proposing any update.
+Read `notes/mona-notes.md` and `site/content/github-info.md`. Use the web-fetch
+tool to fetch the GitHub Blog at https://github.blog/latest/ and the GitHub
+Changelog at https://github.blog/changelog/ before proposing any update.
 
 Identify recent items that are useful for developers and fit the page's existing
 editorial angle. Verify every detail against those official sources, keep the
@@ -45,7 +45,7 @@ existing content and make only focused changes to `site/content/github-info.md`.
 Before proposing a pull request, check for an open pull request from this
 workflow that already covers the same update. If one exists, or there is no
 accurate, useful change to make, leave the file unchanged and use `noop` with a
-brief reason. Otherwise review the file diff and use the configured
-`create-pull-request` safe output to open one reviewable PR for Mona; summarize
-the update and include its official source links. Do not write directly to
-GitHub, modify other files, or bypass the safe output.
+brief reason. Otherwise review the file diff and use the `safe-outputs`
+configuration's `create-pull-request` output to open one reviewable pull
+request for Mona; summarize the update and include its official source links.
+Do not write directly to GitHub, modify other files, or bypass the safe output.
